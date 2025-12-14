@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Karinės ryšių ir IT mokymo centras</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style1.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="nav-container">
+          <div class="logo">
+            <div class="logo-mark">R</div>
+            <div>
+              <div>Lietuvos kariuomenės mokykla</div>
+              <div class="logo-subtitle">Ryšių ir IT mokymo centras</div>
+            </div>
+          </div>
+
+          <button class="nav-toggle" aria-label="Meniu" id="navToggle">
+            ☰
+          </button>
+
+          <nav id="mainNav">
+            <a href="#hero">Pradžia</a>
+            <a href="#apie">Apie</a>
+            <a href="#kursai">Kursai</a>
+            <a href="#kursantams">Kursantams</a>
+            <a href="#medziaga">Medžiaga</a>
+            <a href="#testai">Testai</a>
+            <a href="#personalas">Personalas</a>
+            <a href="#duk">DUK</a>
+            <a href="#kontaktai">Kontaktai</a>
+            <a href="vidini.html" class="nav-internal-link">Vidinė zona</a>
+            <button class="nav-cta" data-open-modal>Registracija</button>
+            <button class="theme-toggle-btn" id="themeToggle" type="button">
+              🌙
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero" id="hero">
+          <div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              KARINŲ RYŠIŲ IR IT MOKYMAI
+            </div>
+            <h1 class="hero-title">
+              Parengti radijo, laidinio ryšio, IT ir BMS specialistai Lietuvos
+              kariuomenei.
+            </h1>
+            <p class="hero-subtitle">
+              Centras rengia radijo ryšio, laidinių technologijų, tinklų ir
+              serverių administratorius, Cisco ir BMS SitaWare naudotojus,
+              užtikrinant pasirengimą nacionalinėms ir NATO operacijoms.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-scroll="#kursai">
+                Peržiūrėti kursus →
+              </button>
+              <button class="btn btn-ghost" data-open-modal>
+                Pateikti prašymą į kursą
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span
+                ><span class="hero-meta-dot"></span> Falkon, radijo ryšys,
+                laidinis ryšys</span
+              >
+              <span
+                ><span class="hero-meta-dot"></span> IT ir serverių
+                administratoriai</span
+              >
+              <span
+                ><span class="hero-meta-dot"></span> Cisco akademija, SitaWare
+                Frontline / HQ</span
+              >
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <div class="hero-panel-header">
+              <div class="hero-panel-title">Artimiausi kursai</div>
+              <div class="hero-status">Registracija vyksta</div>
+            </div>
+            <div class="hero-courses-grid">
+              <div class="hero-course-card">
+                <div class="hero-course-title">FALKON radijo stočių kursas</div>
+                <div class="hero-course-meta">
+                  <span>5 d.</span><span>Kov. 10-14</span>
+                </div>
+              </div>
+              <div class="hero-course-card">
+                <div class="hero-course-title">Radijo ryšio procedūros</div>
+                <div class="hero-course-meta">
+                  <span>4 d.</span><span>Kov. 18-21</span>
+                </div>
+              </div>
+              <div class="hero-course-card">
+                <div class="hero-course-title">Cisco CCNA dieninis</div>
+                <div class="hero-course-meta">
+                  <span>8 sav.</span><span>Balandis</span>
+                </div>
+              </div>
+              <div class="hero-course-card">
+                <div class="hero-course-title">SitaWare Frontline</div>
+                <div class="hero-course-meta">
+                  <span>3 d.</span><span>Balandžio 7-9</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-panel-footer">
+              <div>Virš 200 dalyvių per metus</div>
+              <div class="hero-sparkline"></div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- APIE -->
+        <section id="apie">
+          <div class="section-header">
+            <div class="section-kicker">Centras</div>
+            <h2 class="section-title">
+              Apie radijo, laidinio ryšių ir IT mokymo skyrius
+            </h2>
+            <p class="section-subtitle">
+              Centras vykdo karinio ryšio, informacinių technologijų, tinklų ir
+              vadovavimo sistemų mokymus Lietuvos kariuomenės kariams,
+              tarnautojams ir sąjungininkams.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <h3 class="card-title">Paskirtis ir uždaviniai</h3>
+              <ul class="list">
+                <li>Rengti radijo ir laidinio ryšio specialistus.</li>
+                <li>Rengti kompiuterių ir serverių administratorius.</li>
+                <li>Ugdyti Ginkluotųjų pajėgų tinklo specialistus.</li>
+                <li>Mokyti BMS / SitaWare naudotojus.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Struktūra</h3>
+              <ul class="list">
+                <li>Centro viršininkas ir pavaduotojai.</li>
+                <li>Radijo ryšio mokymo skyrius.</li>
+                <li>IT administravimo mokymo skyrius.</li>
+                <li>
+                  Falkon serijos radijo ryšio priemonių technikų - BMS /
+                  SitaWare-Frontline mokymo skyrius.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Materialinė bazė</h3>
+              <ul class="list">
+                <li>FALKON, PRC ir kitos taktinės radijo stotys.</li>
+                <li>Laidinio ryšio CISCO įranga ir VoIP įranga.</li>
+                <li>Serverių ir tinklų laboratorijos.</li>
+                <li>BMS / SitaWare treniruokliai.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- KURSAI -->
+        <section id="kursai">
+          <div class="section-header">
+            <div class="section-kicker">Kursai</div>
+            <h2 class="section-title">Ryšių, IT ir BMS mokymai</h2>
+            <p class="section-subtitle">
+              Žemiau pateikti pagrindiniai skyriaus kursai. Filtruokite pagal
+              sritį ir pasirinkite jums aktualų mokymą.
+            </p>
+          </div>
+
+          <div class="course-filters">
+            <button class="chip active" data-filter="all">Visi kursai</button>
+            <button class="chip" data-filter="rysiai">
+              Ryšių technologijos
+            </button>
+            <button class="chip" data-filter="it">IT ir serveriai</button>
+            <button class="chip" data-filter="cisco">Cisco akademija</button>
+            <button class="chip" data-filter="bms">BMS / SitaWare</button>
+          </div>
+
+          <div class="grid-3">
+            <!-- Ryšių kursai -->
+            <article class="card course-card" data-category="rysiai">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Ryšių technologijos
+              </div>
+              <div class="course-title">FALKON radijo stočių kursas</div>
+              <div class="course-meta">
+                Kurso tikslas - išmokyti karius planuoti ir užtikrinti taktinį
+                radijo ryšį, naudoti FALKON stočių funkcijas, taikyti ryšio
+                drausmę ir saugą.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 5 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="FALKON radijo stočių kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="rysiai">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Ryšių technologijos
+              </div>
+              <div class="course-title">Radijo ryšio procedūrų kursas</div>
+              <div class="course-meta">
+                Mokoma NATO ACP125, ACP127, ACP131 dokumentų taikymo, pranešimų
+                formavimo, radijo ryšio drausmės ir darbo taktikos.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 4 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Radijo ryšio procedūrų kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="rysiai">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Ryšių technologijos
+              </div>
+              <div class="course-title">Laidinių technologijų kursas</div>
+              <div class="course-meta">
+                Taktinis laidinis ryšys, kabelių klojimas, antro ir trečio
+                sluoksnio komutuojamosios sistemos, VoIP integracija ir ryšio
+                mazgų organizavimas.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 5 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Laidinių technologijų kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <!-- IT kursai -->
+            <article class="card course-card" data-category="it">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> IT ir serveriai
+              </div>
+              <div class="course-title">Kompiuterių administratorių kursas</div>
+              <div class="course-meta">
+                Windows ir Linux darbo stočių administravimas, tinklo paslaugos,
+                sauga ir incidentų valdymas.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 10 dienų</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Kompiuterių administratorių kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="it">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> IT ir serveriai
+              </div>
+              <div class="course-title">Serverių administratorių kursas</div>
+              <div class="course-meta">
+                Domeno, AD, DNS, DHCP, virtualizacijos, atsarginių kopijų ir
+                tarnybinių stočių administravimas.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 15 dienų</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Serverių administratorių kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="it">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> IT ir serveriai
+              </div>
+              <div class="course-title">Ginkluotų pajėgų tinklo kursas</div>
+              <div class="course-meta">
+                GFA architektūra, maršrutizavimas, šifruoti tuneliai,
+                segmentavimas ir BMS integracija.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 10 dienų</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Ginkluotų pajėgų tinklo kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <!-- Cisco -->
+            <article class="card course-card" data-category="cisco">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Cisco akademija
+              </div>
+              <div class="course-title">Cisco CCNA dieninis kursas</div>
+              <div class="course-meta">
+                Intensyvus CCNA kursas su laboratorijomis Cisco įrangoje ir
+                Packet Tracer simuliacijomis.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 8 savaitės</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Cisco CCNA dieninis kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="cisco">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Cisco akademija
+              </div>
+              <div class="course-title">Cisco CCNA nuotolinis kursas</div>
+              <div class="course-meta">
+                Nuotolinė CCNA programa KAS personalui ir sąjungininkams, su
+                virtualiomis laboratorijomis.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 10 savaičių</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Cisco CCNA nuotolinis kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <!-- BMS -->
+            <article class="card course-card" data-category="bms">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> BMS / SitaWare
+              </div>
+              <div class="course-title">BMS SitaWare Frontline kursas</div>
+              <div class="course-meta">
+                Taktinės situacijos vaizdavimas, vienetų valdymas ir duomenų
+                mainai naudojant Frontline sprendimą.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 3 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="BMS SitaWare Frontline kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="bms">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> BMS / SitaWare
+              </div>
+              <div class="course-title">SitaWare HQ vartotojo kursas</div>
+              <div class="course-meta">
+                Operacinio lygmens vadovavimo sistemos naudojimas, operacinės
+                srities planavimas ir sąsajos su Frontline moduliu.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 3 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="SitaWare HQ vartotojo kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- KURSANTAMS -->
+        <section id="kursantams">
+          <div class="section-header">
+            <div class="section-kicker">Kursantams</div>
+            <h2 class="section-title">Informacija atvykstantiems į kursus</h2>
+            <p class="section-subtitle">
+              Pagrindinė praktinė informacija apie registraciją, atvykimą,
+              apgyvendinimą, maitinimą ir vidaus tvarką.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Registracija</h3>
+              <div class="stack">
+                <p>
+                  Registracija vykdoma per tarnybinius kanalus ir šį tinklalapį.
+                  Pateikę prašymą kursui, būsite informuoti el. paštu dėl
+                  dalyvavimo patvirtinimo.
+                </p>
+                <ul class="list">
+                  <li>Kurso pasirinkimas pagal pareigas ir poreikį.</li>
+                  <li>Paraiškos patvirtinimas padalinyje.</li>
+                  <li>Paskirtos vietos kurse patvirtinimas iš skyriaus.</li>
+                </ul>
+                <button class="btn btn-primary" data-open-modal>
+                  Elektroninis prašymas
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Atvykimas ir dienotvarkė</h3>
+              <div class="stack">
+                <p>Atvykimo laikas ir vieta nurodoma kurso patvirtinime.</p>
+                <ul class="list">
+                  <li>Atvykimas: iki 07:30 nurodytą dieną.</li>
+                  <li>Turėti asmens dokumentą ir tarnybinę kortelę.</li>
+                  <li>Uniforma pagal nustatytą aprangos kodą.</li>
+                </ul>
+                <p><strong>Pavyzdinė dienotvarkė:</strong></p>
+                <ul class="list">
+                  <li>06:30 - kelimasis.</li>
+                  <li>07:00 - pusryčiai</li>
+                  <li>08:00 - rikiuotė rytinis patikrinimas ir informacija.</li>
+                  <li>08:30 - 11:50 - teoriniai užsiėmimai.</li>
+                  <li>12:00 - 12:45 - p[ietūs</li>
+                  <li>13:00 - 16:50 - praktiniai darbai / laboratorija.</li>
+                  <li>17:00 - savarankiškas darbas / pasirengimas.</li>
+                  <li>11:00 - miegas</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Apgyvendinimas ir buitis</h3>
+              <div class="stack">
+                <p>
+                  Kursantai apgyvendinami kareivinėse arba mokymo centro
+                  gyvenamosiose patalpose. Apgyvendinimas derinamas pagal kurso
+                  trukmę ir dalyvių skaičių.
+                </p>
+                <ul class="list">
+                  <li>Daugiausia 4 asmenys kambaryje.</li>
+                  <li>Bendri sanitariniai mazgai ir dušai.</li>
+                  <li>Galimybė naudotis skalbykla (pagal grafiką).</li>
+                </ul>
+                <p>
+                  Draudžiama laikyti neleistinus daiktus, ginklus, alkoholį ar
+                  kitus draudžiamus produktus.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Maitinimas</h3>
+              <div class="stack">
+                <p>
+                  Kursantai maitinami 3 kartus per dieną kariuomenės valgykloje
+                  arba pagal sutartis su maitinimo tiekėjais.
+                </p>
+                <ul class="list">
+                  <li>Pusryčiai, pietūs ir vakarienė.</li>
+                  <li>Galimas specialus maitinimas (dietos, alergijos).</li>
+                  <li>Maisto talonai ar elektroninė maitinimo apskaita.</li>
+                </ul>
+                <p>
+                  Dėl specialios dietos būtina informuoti administraciją ne
+                  vėliau kaip 5 darbo dienos iki kurso pradžios.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEDŽIAGA -->
+        <section id="medziaga">
+          <div class="section-header">
+            <div class="section-kicker">Medžiaga</div>
+            <h2 class="section-title">Mokomoji medžiaga ir dokumentai</h2>
+            <p class="section-subtitle">
+              Standartai, instrukcijos, pratybų užduotys ir kiti dokumentai,
+              naudojami kursuose.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Ryšių dokumentai</h3>
+              <div class="materials-list">
+                <div class="materials-item">
+                  <div>
+                    ACP125 - Radijo telefono procedūros
+                    <div><span>PDF · NATO ryšio standartas</span></div>
+                  </div>
+                  <span class="badge">Vieša santrauka</span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    ACP127 - Formalioji pranešimų sistema
+                    <div><span>PDF · Pranešimų formatai</span></div>
+                  </div>
+                  <span class="badge">Tik kursų dalyviams</span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    ACP131 - Santrumpos
+                    <div><span>PDF · Pranešimų santrumpos</span></div>
+                  </div>
+                  <span class="badge">Tik personalui</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">IT ir BMS medžiaga</h3>
+              <div class="materials-list">
+                <div class="materials-item">
+                  <div>
+                    Cisco laboratorijų rinkinys
+                    <div><span>Packet Tracer topologijos</span></div>
+                  </div>
+                  <span class="badge">CCNA kursams</span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    Serverių konfigūracijos šablonai
+                    <div><span>AD / DNS / DHCP pavyzdžiai</span></div>
+                  </div>
+                  <span class="badge">Serverių kursui</span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    SitaWare naudotojo atmintinė
+                    <div><span>Trumpas vadovas PDF</span></div>
+                  </div>
+                  <span class="badge">BMS dalyviams</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTAI -->
+        <section id="testai">
+          <div class="section-header">
+            <div class="section-kicker">Vertinimas</div>
+            <h2 class="section-title">Testai, egzaminai ir sertifikatai</h2>
+            <p class="section-subtitle">
+              Kursų dalyvių žinios tikrinamos teoriniais ir praktiniais testais.
+              Išlaikiusiems išduodami sertifikatai.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Testų sistema</h3>
+              <div class="test-meta">
+                <p>
+                  Kiekvienam kursui priskirti vienas ar keli testai, apimantys
+                  teorines žinias ir praktinius įgūdžius.
+                </p>
+                <div class="test-badges">
+                  <span class="badge">Minimalus balas: 70%</span>
+                  <span class="badge">Automatinis vertinimas</span>
+                  <span class="badge">Praktikos įskaitos</span>
+                </div>
+                <p>
+                  Testai vykdomi elektroninėje aplinkoje arba auditorijoje,
+                  naudojant skyriaus kompiuterinę įrangą.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Sertifikatų išdavimas</h3>
+              <div class="test-meta">
+                <p>
+                  Sėkmingai baigusiems kursus išduodamas sertifikatas, kuriame
+                  nurodomas kurso pavadinimas, trukmė ir rezultatas.
+                </p>
+                <p>
+                  Sertifikatai gali būti popieriniu ir / arba elektroniniu PDF
+                  formatu su QR kodu galiojumui patikrinti.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PERSONALAS -->
+        <section id="personalas">
+          <div class="section-header">
+            <div class="section-kicker">Personalas</div>
+            <h2 class="section-title">Instruktoriai ir administracija</h2>
+            <p class="section-subtitle">
+              Skyriuje dirbantys instruktoriai yra praktinę tarnybos patirtį
+              turintys ryšių, IT ir BMS specialistai.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card staff-card">
+              <div class="staff-name">Mjr. Jonas Ryšininkas</div>
+              <div class="staff-role">Centro viršininkas</div>
+              <div class="staff-tags">
+                <span class="badge">Ryšių planavimas</span>
+                <span class="badge">NATO procedūros</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Kpt. Tomas ITspecialistas</div>
+              <div class="staff-role">IT ir serverių kursų instruktorius</div>
+              <div class="staff-tags">
+                <span class="badge">AD / DNS</span>
+                <span class="badge">Virtualizacija</span>
+                <span class="badge">Kibernetinis saugumas</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Kpt. Rasa Tinklų</div>
+              <div class="staff-role">Cisco ir GFA tinklų instruktore</div>
+              <div class="staff-tags">
+                <span class="badge">Cisco CCNA/CCNP</span>
+                <span class="badge">DMVPN</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DUK -->
+        <section id="duk">
+          <div class="section-header">
+            <div class="section-kicker">DUK</div>
+            <h2 class="section-title">Dažniausiai užduodami klausimai</h2>
+            <p class="section-subtitle">
+              Trumpi atsakymai į dažniausiai kylamus klausimus apie kursus,
+              apgyvendinimą ir reikalavimus.
+            </p>
+          </div>
+          <div class="accordion">
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Kas gali dalyvauti kursuose?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Kursai skirti Lietuvos kariuomenės profesinės karo tarnybos
+                  kariams, kariams savanoriams, KP ir KT paskirtiems asmenims
+                  bei, susitarus, sąjungininkų kariams.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Ar suteikiamas apgyvendinimas ir maitinimas?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Taip. Kursų dalyviams, atvykstantiems iš kitų dalinių,
+                  skiriamas apgyvendinimas ir 3 kartų maitinimas pagal nustatytą
+                  tvarką.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Ar reikalingas nuosavas nešiojamasis kompiuteris?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Dalis kursų vykdoma naudojant skyriaus kompiuterius. Jei
+                  rekomenduojama atsivežti nuosavą kompiuterį, tai nurodoma
+                  kurso informacijoje ir patvirtinimo laiške.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NAUJIENOS + PRISIJUNGIMAS -->
+        <section id="naujienos">
+          <div class="section-header">
+            <div class="section-kicker">Naujienos ir prisijungimas</div>
+            <h2 class="section-title">Aktualijos ir vidinės zonos prieiga</h2>
+            <p class="section-subtitle">
+              Trumpos naujienos ir prisijungimo forma vidinei zonai (rolės
+              imitacija).
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Naujienos</h3>
+              <div class="news-grid">
+                <article class="news-card">
+                  <div class="news-meta">2025-03-01 · BMS</div>
+                  <div class="news-title">
+                    Nauja SitaWare Frontline kurso versija
+                  </div>
+                  <p>
+                    Atnaujintas kurso turinys, įtraukti nauji situacijos valdymo
+                    moduliai.
+                  </p>
+                </article>
+                <article class="news-card">
+                  <div class="news-meta">2025-02-20 · Cisco akademija</div>
+                  <div class="news-title">
+                    Pradedama nauja CCNA dieninio kurso laida
+                  </div>
+                  <p>
+                    Kursas vyks 8 savaites, laboratoriniai darbai bus vykdomi
+                    naudojant realią įrangą ir virtualias topologijas.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Prisijungimo forma -->
+            <div class="card">
+              <h3 class="card-title">
+                Prisijungimas prie vidinės zonos (imitacija)
+              </h3>
+              <p class="small-muted">
+                Tai demonstracinė prisijungimo forma. Duomenys nėra siunčiami į
+                serverį, bet įsimenami naršyklėje.
+              </p>
+              <form id="loginForm" class="contact-form">
+                <label>
+                  Vardas, pavardė
+                  <input type="text" id="loginName" required />
+                </label>
+                <label>
+                  Rolė
+                  <select id="loginRole" required>
+                    <option value="">Pasirinkite rolę...</option>
+                    <option value="kursantas">Kursantas</option>
+                    <option value="instruktorius">Instruktorius</option>
+                    <option value="administracija">Administracija</option>
+                  </select>
+                </label>
+                <label>
+                  Tarnybinis el. paštas
+                  <input type="email" id="loginEmail" required />
+                </label>
+                <button type="submit" class="btn btn-primary">
+                  Prisijungti (imitacija)
+                </button>
+              </form>
+              <p class="small-muted" id="currentRoleInfo">
+                Šiuo metu neprisijungta. Po prisijungimo rolė matysis čia ir
+                vidinėje zonoje.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- KONTAKTAI -->
+        <section id="kontaktai">
+          <div class="section-header">
+            <div class="section-kicker">Kontaktai</div>
+            <h2 class="section-title">Susisiekite su mokymo centru</h2>
+            <p class="section-subtitle">
+              Dėl kursų organizavimo, registracijos ir kitų klausimų kreipkitės
+              nurodytais kontaktais.
+            </p>
+          </div>
+          <div class="contacts-grid">
+            <div class="card contact-list">
+              <p><strong>Ryšių ir IT mokymo centras</strong></p>
+              <p>Adresas: [Lietuvos kariuomenės mokyklos adresas]</p>
+              <p>Telefonas (administracija): +370 000 00000</p>
+              <p>El. paštas: rit.mokymai@mil.lt</p>
+              <p>Darbo laikas: I-V 08:00-17:00</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Užklausos forma</h3>
+              <form class="contact-form" id="contactForm">
+                <label>
+                  Vardas, pavardė
+                  <input type="text" required />
+                </label>
+                <label>
+                  El. paštas
+                  <input type="email" required />
+                </label>
+                <label>
+                  Žinutė
+                  <textarea rows="3" required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">
+                  Siųsti užklausą
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Modal - Registracija -->
+      <div class="modal-backdrop" id="registrationModal">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <div class="modal-title">Paraiška į kursą</div>
+            <button class="modal-close" aria-label="Uždaryti" data-close-modal>
+              ×
+            </button>
+          </div>
+          <div class="modal-body">
+            Užpildykite šią formą. Galutinis registracijos patvirtinimas
+            vykdomas per tarnybinius kanalus.
+          </div>
+          <form class="modal-form" id="registrationForm">
+            <label>
+              Pasirinktas kursas
+              <select id="modalCourseSelect">
+                <option value="">Pasirinkite kursą...</option>
+                <option>FALKON radijo stočių kursas</option>
+                <option>Radijo ryšio procedūrų kursas</option>
+                <option>Laidinių technologijų kursas</option>
+                <option>Kompiuterių administratorių kursas</option>
+                <option>Serverių administratorių kursas</option>
+                <option>Ginkluotų pajėgų tinklo kursas</option>
+                <option>Cisco CCNA dieninis kursas</option>
+                <option>Cisco CCNA nuotolinis kursas</option>
+                <option>BMS SitaWare Frontline kursas</option>
+                <option>SitaWare HQ vartotojo kursas</option>
+              </select>
+            </label>
+            <label>
+              Vardas, pavardė
+              <input type="text" id="regName" required />
+            </label>
+            <label>
+              Karinis laipsnis / pareigos
+              <input type="text" id="regRank" />
+            </label>
+            <label>
+              Padalinys
+              <input type="text" id="regUnit" />
+            </label>
+            <label>
+              Tarnybinis el. paštas
+              <input type="email" id="regEmail" required />
+            </label>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost" data-close-modal>
+                Atsisakyti
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Pateikti paraišką
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-inner">
+          <span
+            >© Lietuvos kariuomenės mokykla - Ryšių ir IT mokymo centras</span
+          >
+          <span>Vidinis naudojimasis · Testinė demonstracinė versija</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

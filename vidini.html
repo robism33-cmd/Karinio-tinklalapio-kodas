@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vidinė zona - Ryšių ir IT mokymo centras</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="nav-container">
+          <div class="logo">
+            <div class="logo-mark">R</div>
+            <div>
+              <div>Lietuvos kariuomenės mokykla</div>
+              <div class="logo-subtitle">
+                Ryšių ir IT mokymo centras - vidinė zona
+              </div>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Meniu" id="navToggle">
+            ☰
+          </button>
+          <nav id="mainNav">
+            <a href="index.html#hero">Pradžia</a>
+            <a href="index.html#kursai">Kursai</a>
+            <a href="index.html#medziaga">Medžiaga</a>
+            <a href="index.html#kontaktai">Kontaktai</a>
+            <a href="vidini.html" class="nav-internal-link">Vidinė zona</a>
+            <button class="theme-toggle-btn" id="themeToggle" type="button">
+              🌙
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="dashboard">
+          <div class="section-header">
+            <div class="section-kicker">Vidinė zona</div>
+            <h2 class="section-title">
+              Instruktorių ir administracijos valdymo panelė
+            </h2>
+            <p class="section-subtitle">
+              Pavyzdinis testų sąrašas ir aktyvių kursantų informacija.
+              Prisijungimo duomenys imami iš paskutinės prisijungimo formos
+              (lokalus saugojimas naršyklėje).
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 16px">
+            <p class="small-muted">
+              Prisijungęs naudotojas:
+              <strong id="userNameLabel">nežinomas</strong>, rolė -
+              <strong id="roleLabel">nežinoma</strong>.
+            </p>
+            <p class="small-muted">
+              Rolę ir vardą galite nustatyti pagrindiniame puslapyje, skiltyje
+              "Prisijungimas".
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <!-- Testų sąrašas -->
+            <div class="card">
+              <h3 class="card-title">Testų sąrašas</h3>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Testas</th>
+                      <th>Kursas</th>
+                      <th>Minimalus balas</th>
+                      <th>Bandymų sk.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>FALKON - teorinis testas</td>
+                      <td>FALKON radijo stočių kursas</td>
+                      <td>70%</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td>Radijo procedūros - ACP125</td>
+                      <td>Radijo ryšio procedūrų kursas</td>
+                      <td>75%</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td>Serverių administravimas - egzaminas</td>
+                      <td>Serverių administratorių kursas</td>
+                      <td>70%</td>
+                      <td>1</td>
+                    </tr>
+                    <tr>
+                      <td>Cisco CCNA - galutinis testas</td>
+                      <td>Cisco CCNA dieninis kursas</td>
+                      <td>80%</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <td>SitaWare Frontline - vartotojo testas</td>
+                      <td>BMS SitaWare Frontline kursas</td>
+                      <td>70%</td>
+                      <td>2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Kursantų lentelė -->
+            <div class="card">
+              <h3 class="card-title">Kursantų sąrašas (pavyzdys)</h3>
+              <div class="table-toolbar">
+                <label>
+                  Filtruoti pagal kursą:
+                  <select id="studentCourseFilter">
+                    <option value="all">Visi kursai</option>
+                    <option value="FALKON">FALKON</option>
+                    <option value="RADIO">Radijo procedūros</option>
+                    <option value="SERVER">Serverių admin</option>
+                    <option value="CCNA">Cisco CCNA</option>
+                    <option value="BMS">BMS SitaWare</option>
+                  </select>
+                </label>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table" id="studentsTable">
+                  <thead>
+                    <tr>
+                      <th>Vardas, pavardė</th>
+                      <th>Laipsnis</th>
+                      <th>Kursas</th>
+                      <th>Statusas</th>
+                      <th>Rezultatas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-course="FALKON">
+                      <td>Jnr. eil. Andrius Karys</td>
+                      <td>Jnr. eil.</td>
+                      <td>FALKON radijo stočių kursas</td>
+                      <td>Vykdo</td>
+                      <td>-</td>
+                    </tr>
+                    <tr data-course="RADIO">
+                      <td>Eil. Mantas Radistas</td>
+                      <td>Eil.</td>
+                      <td>Radijo ryšio procedūrų kursas</td>
+                      <td>Baigė</td>
+                      <td>78%</td>
+                    </tr>
+                    <tr data-course="SERVER">
+                      <td>Vyr. eil. Tomas Serveris</td>
+                      <td>Vyr. eil.</td>
+                      <td>Serverių administratorių kursas</td>
+                      <td>Baigė</td>
+                      <td>85%</td>
+                    </tr>
+                    <tr data-course="CCNA">
+                      <td>Grand. Rasa Tinklų</td>
+                      <td>Grand.</td>
+                      <td>Cisco CCNA dieninis kursas</td>
+                      <td>Vykdo</td>
+                      <td>-</td>
+                    </tr>
+                    <tr data-course="BMS">
+                      <td>Kpt. Darius BMS</td>
+                      <td>Kpt.</td>
+                      <td>BMS SitaWare Frontline kursas</td>
+                      <td>Baigė</td>
+                      <td>90%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-hint">
+                * Duomenys demonstraciniai. Realioje sistemoje būtų imami iš
+                duomenų bazės.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="footer-inner">
+          <span
+            >© Lietuvos kariuomenės mokykla - Ryšių ir IT mokymo centras</span
+          >
+          <span>Vidinė zona (demo)</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Karinės ryšių ir IT mokymo skyrius</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #0b1020;
+        --bg-alt: #11182a;
+        --card: #171f33;
+        --accent: #3ba3ff;
+        --accent-soft: rgba(59, 163, 255, 0.15);
+        --text: #f4f6ff;
+        --muted: #a0aac6;
+        --danger: #ff4d4f;
+        --border: #252f4a;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+        --transition: 0.2s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #182646 0,
+          #050812 52%,
+          #000 100%
+        );
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* Layout */
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 100px 16px 40px;
+      }
+
+      section {
+        margin-bottom: 72px;
+      }
+
+      section:last-of-type {
+        margin-bottom: 32px;
+      }
+
+      /* Header */
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(14px);
+        background: linear-gradient(
+          to bottom,
+          rgba(5, 8, 18, 0.95),
+          rgba(5, 8, 18, 0.6)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 13px;
+      }
+
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        background: radial-gradient(circle at 20% 0%, #3ba3ff, #0b1020);
+        box-shadow: 0 0 20px rgba(59, 163, 255, 0.5);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 14px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      nav a {
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--muted);
+        transition: var(--transition);
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+
+      nav a:hover {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .nav-cta {
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #3ba3ff, #5de0ff);
+        color: #020308;
+        font-weight: 600;
+        box-shadow: 0 0 14px rgba(59, 163, 255, 0.6);
+        border: none;
+      }
+
+      .nav-cta:hover {
+        filter: brightness(1.05);
+      }
+
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 840px) {
+        nav {
+          position: fixed;
+          inset: 56px 16px auto 16px;
+          background: #050811;
+          border-radius: 16px;
+          padding: 10px 12px;
+          flex-direction: column;
+          align-items: stretch;
+          max-height: 0;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          transition: max-height 0.25s ease;
+        }
+
+        nav.open {
+          max-height: 400px;
+        }
+
+        .nav-toggle {
+          display: block;
+        }
+
+        .nav-cta {
+          text-align: center;
+          width: 100%;
+        }
+      }
+
+      /* Hero */
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr);
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 64px;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(59, 163, 255, 0.16);
+        border: 1px solid rgba(59, 163, 255, 0.5);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .hero-badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #5de0ff;
+        box-shadow: 0 0 10px #5de0ff;
+      }
+
+      .hero-title {
+        font-size: clamp(28px, 4vw, 36px);
+        font-weight: 700;
+        margin: 0 0 10px;
+      }
+
+      .hero-subtitle {
+        color: var(--muted);
+        max-width: 520px;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        transition: var(--transition);
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(120deg, #3ba3ff, #5de0ff);
+        color: #020308;
+        font-weight: 600;
+        box-shadow: 0 10px 24px rgba(59, 163, 255, 0.5);
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.05);
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .hero-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero-meta-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .hero-panel {
+        background: radial-gradient(circle at top, #27345a, #070b16);
+        border-radius: 24px;
+        padding: 16px 16px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .hero-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .hero-panel-title {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+      }
+
+      .hero-status {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(19, 224, 140, 0.12);
+        color: #8cffc7;
+        border: 1px solid rgba(140, 255, 199, 0.5);
+      }
+
+      .hero-courses-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .hero-course-card {
+        background: rgba(5, 9, 22, 0.85);
+        border-radius: 14px;
+        padding: 8px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .hero-course-title {
+        font-weight: 600;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .hero-course-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .hero-panel-footer {
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .hero-sparkline {
+        width: 100px;
+        height: 16px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(59, 163, 255, 0.2),
+          rgba(93, 224, 255, 0.6)
+        );
+        opacity: 0.9;
+      }
+
+      @media (max-width: 840px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Section titles */
+
+      .section-header {
+        margin-bottom: 16px;
+      }
+
+      .section-kicker {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .section-subtitle {
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 640px;
+      }
+
+      /* Cards & grids */
+
+      .card {
+        background: rgba(8, 12, 26, 0.96);
+        border-radius: var(--radius-lg);
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 980px) {
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Kursai */
+
+      .course-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .chip {
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        background: rgba(6, 10, 24, 0.95);
+        transition: var(--transition);
+      }
+
+      .chip:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+        color: var(--text);
+      }
+
+      .chip.active {
+        background: linear-gradient(120deg, #3ba3ff, #5de0ff);
+        color: #020308;
+        border-color: transparent;
+      }
+
+      .course-card {
+        position: relative;
+        padding-bottom: 14px;
+      }
+
+      .course-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .course-tag-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(59, 163, 255, 0.7);
+      }
+
+      .course-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .course-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .course-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+        gap: 8px;
+      }
+
+      .pill {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 11px;
+      }
+
+      /* Kursantams */
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .list li {
+        margin-bottom: 4px;
+      }
+
+      /* Mokomoji medžiaga */
+
+      .badge {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .materials-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .materials-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(7, 11, 25, 0.96);
+      }
+
+      .materials-item span {
+        font-size: 12px;
+      }
+
+      /* Testai */
+
+      .test-meta {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .test-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      /* Personalas */
+
+      .staff-card {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+      }
+
+      .staff-name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      .staff-role {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .staff-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
+      }
+
+      /* DUK */
+
+      .accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .accordion-item {
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(7, 11, 25, 0.96);
+        overflow: hidden;
+      }
+
+      .accordion-header {
+        padding: 10px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .accordion-header span {
+        font-weight: 500;
+      }
+
+      .accordion-icon {
+        font-size: 18px;
+        transition: transform var(--transition);
+      }
+
+      .accordion-item.open .accordion-icon {
+        transform: rotate(90deg);
+      }
+
+      .accordion-body {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 12px;
+        font-size: 13px;
+        color: var(--muted);
+        transition: max-height 0.22s ease;
+      }
+
+      .accordion-body-inner {
+        padding: 0 0 10px;
+      }
+
+      .accordion-item.open .accordion-body {
+        max-height: 200px;
+      }
+
+      /* Naujienos */
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .news-card {
+        font-size: 14px;
+      }
+
+      .news-meta {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .news-title {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      @media (max-width: 720px) {
+        .news-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Kontaktai */
+
+      .contacts-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+        gap: 16px;
+      }
+
+      @media (max-width: 840px) {
+        .contacts-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .contact-list {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .contact-list p {
+        margin: 0 0 6px;
+      }
+
+      .contact-list strong {
+        color: var(--text);
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 7px 9px;
+        background: rgba(5, 9, 22, 0.9);
+        color: var(--text);
+        font: inherit;
+        resize: vertical;
+        min-height: 34px;
+      }
+
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: rgba(160, 170, 198, 0.8);
+      }
+
+      .contact-form button {
+        align-self: flex-start;
+      }
+
+      /* Modal (Registracija) */
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 420px;
+        background: #070b16;
+        border-radius: 20px;
+        padding: 18px 18px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .modal-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .modal-close {
+        border: none;
+        background: none;
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .modal-body {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .modal-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .modal-form input,
+      .modal-form select {
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 7px 9px;
+        background: rgba(5, 9, 22, 0.9);
+        color: var(--text);
+        font: inherit;
+        min-height: 34px;
+      }
+
+      .modal-footer {
+        margin-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Footer */
+
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 12px 16px 18px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="nav-container">
+          <div class="logo">
+            <div class="logo-mark">R</div>
+            <div>
+              <div>Lietuvos kariuomenė</div>
+              <div
+                style="
+                  font-size: 11px;
+                  color: var(--muted);
+                  text-transform: none;
+                "
+              >
+                Ryšių ir IT mokymo skyrius
+              </div>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Meniu" id="navToggle">
+            ☰
+          </button>
+          <nav id="mainNav">
+            <a href="#hero">Pradžia</a>
+            <a href="#apie">Apie</a>
+            <a href="#kursai">Kursai</a>
+            <a href="#kursantams">Kursantams</a>
+            <a href="#medziaga">Medžiaga</a>
+            <a href="#testai">Testai</a>
+            <a href="#personalas">Personalas</a>
+            <a href="#duk">DUK</a>
+            <a href="#kontaktai">Kontaktai</a>
+            <button class="nav-cta" data-open-modal>Registracija</button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero -->
+        <section class="hero" id="hero">
+          <div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              KARINĖS RYŠIŲ IR IT MOKYMAI
+            </div>
+            <h1 class="hero-title">
+              Parengti ryšio, IT ir BMS specialistai Lietuvos kariuomenei.
+            </h1>
+            <p class="hero-subtitle">
+              Skyrius rengia radijo ryšio, laidinių technologijų, tinklų ir
+              serverių administratorius, Cisco ir BMS SitaWare naudotojus,
+              užtikrinant pasirengimą nacionalinėms ir NATO operacijoms.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-scroll="#kursai">
+                Peržiūrėti kursus →
+              </button>
+              <button class="btn btn-ghost" data-open-modal>
+                Pateikti prašymą į kursą
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span
+                ><span class="hero-meta-dot"></span> Falkon, radijo ryšys,
+                laidinis ryšys</span
+              >
+              <span
+                ><span class="hero-meta-dot"></span> IT ir serverių
+                administratoriai</span
+              >
+              <span
+                ><span class="hero-meta-dot"></span> Cisco akademija, SitaWare
+                Frontline / HQ</span
+              >
+            </div>
+          </div>
+          <aside class="hero-panel">
+            <div class="hero-panel-header">
+              <div class="hero-panel-title">Artimiausi kursai</div>
+              <div class="hero-status">Registracija vyksta</div>
+            </div>
+            <div class="hero-courses-grid">
+              <div class="hero-course-card">
+                <div class="hero-course-title">FALKON radijo stočių kursas</div>
+                <div class="hero-course-meta">
+                  <span>5 d.</span>
+                  <span>Kov. 10–14</span>
+                </div>
+              </div>
+              <div class="hero-course-card">
+                <div class="hero-course-title">Radijo ryšio procedūros</div>
+                <div class="hero-course-meta">
+                  <span>4 d.</span>
+                  <span>Kov. 18–21</span>
+                </div>
+              </div>
+              <div class="hero-course-card">
+                <div class="hero-course-title">Cisco CCNA dieninis</div>
+                <div class="hero-course-meta">
+                  <span>8 sav.</span>
+                  <span>Balandis</span>
+                </div>
+              </div>
+              <div class="hero-course-card">
+                <div class="hero-course-title">SitaWare Frontline</div>
+                <div class="hero-course-meta">
+                  <span>3 d.</span>
+                  <span>Balandžio 7–9</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-panel-footer">
+              <div>Virš 200 dalyvių per metus</div>
+              <div class="hero-sparkline"></div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Apie skyrių -->
+        <section id="apie">
+          <div class="section-header">
+            <div class="section-kicker">Skyrius</div>
+            <h2 class="section-title">Apie ryšių ir IT mokymo skyrių</h2>
+            <p class="section-subtitle">
+              Skyrius vykdo karinio ryšio, informacinių technologijų, tinklų ir
+              vadovavimo sistemų mokymus Lietuvos kariuomenės kariams,
+              tarnautojams ir sąjungininkams.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">
+                Paskirtis ir uždaviniai
+              </h3>
+              <ul class="list">
+                <li>Rengti radijo ir laidinio ryšio specialistus.</li>
+                <li>Rengti kompiuterių ir serverių administratorius.</li>
+                <li>Ugdyti Ginkluotųjų pajėgų tinklo specialistus.</li>
+                <li>Mokyti BMS / SitaWare naudotojus.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Struktūra</h3>
+              <ul class="list">
+                <li>Skyriaus vadas ir pavaduotojai.</li>
+                <li>Ryšių mokymo poskyris.</li>
+                <li>IT administravimo mokymo poskyris.</li>
+                <li>BMS / SitaWare mokymo poskyris.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Materialinė bazė</h3>
+              <ul class="list">
+                <li>FALKON, PRC ir kitos taktinės radijo stotys.</li>
+                <li>Laidinio ryšio ir VoIP įranga.</li>
+                <li>Serverių ir tinklų laboratorijos.</li>
+                <li>BMS / SitaWare treniruokliai.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kursai -->
+        <section id="kursai">
+          <div class="section-header">
+            <div class="section-kicker">Kursai</div>
+            <h2 class="section-title">Ryšių, IT ir BMS mokymai</h2>
+            <p class="section-subtitle">
+              Žemiau pateikti pagrindiniai skyriaus kursai. Filtruokite pagal
+              sritį ir pasirinkite jums aktualų mokymą.
+            </p>
+          </div>
+
+          <div class="course-filters">
+            <button class="chip active" data-filter="all">Visi kursai</button>
+            <button class="chip" data-filter="rysiai">
+              Ryšių technologijos
+            </button>
+            <button class="chip" data-filter="it">IT ir serveriai</button>
+            <button class="chip" data-filter="cisco">Cisco akademija</button>
+            <button class="chip" data-filter="bms">BMS / SitaWare</button>
+          </div>
+
+          <div class="grid-3" id="coursesGrid">
+            <!-- Ryšių kursai -->
+            <article class="card course-card" data-category="rysiai">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Ryšių technologijos
+              </div>
+              <div class="course-title">FALKON radijo stočių kursas</div>
+              <div class="course-meta">
+                Kurso tikslas – išmokyti karius planuoti ir užtikrinti taktinį
+                radijo ryšį, naudoti FALKON stočių funkcijas, taikyti ryšio
+                drausmę ir saugą.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 5 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="FALKON radijo stočių kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="rysiai">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Ryšių technologijos
+              </div>
+              <div class="course-title">Radijo ryšio procedūrų kursas</div>
+              <div class="course-meta">
+                Mokoma NATO ACP125, ACP127, ACP131 dokumentų taikymo, pranešimų
+                formavimo, radijo ryšio drausmės ir darbo taktikos.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 4 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Radijo ryšio procedūrų kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="rysiai">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Ryšių technologijos
+              </div>
+              <div class="course-title">Laidinių technologijų kursas</div>
+              <div class="course-meta">
+                Taktinis laidinis ryšys, kabelių klojimas, komutuojamosios
+                sistemos, VoIP integracija ir ryšio mazgų organizavimas.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 5 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Laidinių technologijų kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <!-- IT kursai -->
+            <article class="card course-card" data-category="it">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> IT ir serveriai
+              </div>
+              <div class="course-title">Kompiuterių administratorių kursas</div>
+              <div class="course-meta">
+                Windows ir Linux darbo stočių administravimas, tinklo paslaugos,
+                sauga ir incidentų valdymas.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 10 dienų</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Kompiuterių administratorių kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="it">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> IT ir serveriai
+              </div>
+              <div class="course-title">Serverių administratorių kursas</div>
+              <div class="course-meta">
+                Domeno, AD, DNS, DHCP, virtualizacijos, atsarginių kopijų ir
+                tarnybinių stočių administravimas.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 15 dienų</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Serverių administratorių kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="it">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> IT ir serveriai
+              </div>
+              <div class="course-title">Ginkluotų pajėgų tinklo kursas</div>
+              <div class="course-meta">
+                Ginkluotųjų pajėgų tinklo (GFA) architektūra, maršrutizavimas,
+                šifruoti tuneliai, segmentavimas ir BMS integracija.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 10 dienų</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Ginkluotų pajėgų tinklo kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <!-- Cisco -->
+            <article class="card course-card" data-category="cisco">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Cisco akademija
+              </div>
+              <div class="course-title">Cisco CCNA dieninis kursas</div>
+              <div class="course-meta">
+                Intensyvus dieninis CCNA kursas su laboratoriniais darbais Cisco
+                įrangoje ir Packet Tracer simuliacijomis.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 8 savaitės</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Cisco CCNA dieninis kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="cisco">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> Cisco akademija
+              </div>
+              <div class="course-title">Cisco CCNA nuotolinis kursas</div>
+              <div class="course-meta">
+                Nuotolinė CCNA programa, skirta KAS personalui ir
+                sąjungininkams, su virtualiomis laboratorijomis.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 10 savaičių</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="Cisco CCNA nuotolinis kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <!-- BMS -->
+            <article class="card course-card" data-category="bms">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> BMS / SitaWare
+              </div>
+              <div class="course-title">BMS SitaWare Frontline kursas</div>
+              <div class="course-meta">
+                Taktinės situacijos vaizdavimas, vienetų valdymas ir duomenų
+                mainai naudojant Frontline sprendimą.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 3 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="BMS SitaWare Frontline kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+
+            <article class="card course-card" data-category="bms">
+              <div class="course-tag">
+                <span class="course-tag-dot"></span> BMS / SitaWare
+              </div>
+              <div class="course-title">SitaWare HQ vartotojo kursas</div>
+              <div class="course-meta">
+                Operacinio lygmens vadovavimo sistemos naudojimas, operacinės
+                srities planavimas ir sąsajos su Frontline moduliu.
+              </div>
+              <div class="course-footer">
+                <div class="pill">Trukmė: 3 dienos</div>
+                <button
+                  class="btn btn-ghost"
+                  data-open-modal
+                  data-course="SitaWare HQ vartotojo kursas"
+                >
+                  Registruotis
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Kursantams -->
+        <section id="kursantams">
+          <div class="section-header">
+            <div class="section-kicker">Kursantams</div>
+            <h2 class="section-title">Informacija atvykstantiems į kursus</h2>
+            <p class="section-subtitle">
+              Pagrindinė praktinė informacija apie registraciją, atvykimą,
+              apgyvendinimą, maitinimą ir vidaus tvarką.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Registracija</h3>
+              <div class="stack">
+                <p>
+                  Registracija vykdoma per tarnybinius kanalus ir šį tinklalapį.
+                  Pateikę prašymą kursui, būsite informuoti el. paštu dėl
+                  dalyvavimo patvirtinimo.
+                </p>
+                <ul class="list">
+                  <li>Kurso pasirinkimas pagal pareigas ir poreikį.</li>
+                  <li>Paraiškos patvirtinimas padalinyje.</li>
+                  <li>Paskirtos vietos kurse patvirtinimas iš skyriaus.</li>
+                </ul>
+                <button class="btn btn-primary" data-open-modal>
+                  Elektroninis prašymas
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">
+                Atvykimas ir dienotvarkė
+              </h3>
+              <div class="stack">
+                <p>Atvykimo laikas ir vieta nurodoma kurso patvirtinime.</p>
+                <ul class="list">
+                  <li>Atvykimas: iki 07:30 nurodytą dieną.</li>
+                  <li>Turėti asmens dokumentą ir tarnybinę kortelę.</li>
+                  <li>Uniforma pagal nustatytą aprangos kodą.</li>
+                </ul>
+                <p><strong>Pavyzdinė dienotvarkė:</strong></p>
+                <ul class="list">
+                  <li>07:30 – rikiuotė ir informacija.</li>
+                  <li>08:00 – pusryčiai.</li>
+                  <li>09:00–12:00 – teoriniai užsiėmimai.</li>
+                  <li>13:00–16:00 – praktiniai darbai / laboratorija.</li>
+                  <li>17:00 – savarankiškas darbas / pasirengimas.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">
+                Apgyvendinimas ir buitis
+              </h3>
+              <div class="stack">
+                <p>
+                  Kursantai apgyvendinami kareivinėse arba mokymo centro
+                  gyvenamosiose patalpose. Apgyvendinimas derinamas pagal kurso
+                  trukmę ir dalyvių skaičių.
+                </p>
+                <ul class="list">
+                  <li>Daugiausia 4 asmenys kambaryje.</li>
+                  <li>Bendri sanitariniai mazgai ir dušai.</li>
+                  <li>Galimybė naudotis skalbykla (pagal grafiką).</li>
+                </ul>
+                <p>
+                  Draudžiama laikyti neleistinus daiktus, ginklus, alkoholį ar
+                  kitus draudžiamus produktus. Detali vidaus tvarka pateikiama
+                  atskirame dokumente.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Maitinimas</h3>
+              <div class="stack">
+                <p>
+                  Kursantai maitinami 3 kartus per dieną kariuomenės valgykloje
+                  arba pagal sutartis su maitinimo tiekėjais.
+                </p>
+                <ul class="list">
+                  <li>Pusryčiai, pietūs ir vakarienė.</li>
+                  <li>Galimas specialus maitinimas (dietos, alergijos).</li>
+                  <li>Maisto talonai ar elektroninė maitinimo apskaita.</li>
+                </ul>
+                <p>
+                  Dėl specialios dietos būtina informuoti administraciją ne
+                  vėliau kaip 5 darbo dienos iki kurso pradžios.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mokomoji medžiaga -->
+        <section id="medziaga">
+          <div class="section-header">
+            <div class="section-kicker">Medžiaga</div>
+            <h2 class="section-title">Mokomoji medžiaga ir dokumentai</h2>
+            <p class="section-subtitle">
+              Standartai, instrukcijos, pratybų užduotys ir kiti dokumentai,
+              naudojami kursuose. Vieša medžiaga prieinama visiems, išplėstinė –
+              tik kursų dalyviams.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Ryšių dokumentai</h3>
+              <div class="materials-list">
+                <div class="materials-item">
+                  <div>
+                    ACP125 – Radijo telefono procedūros
+                    <div><span>PDF · NATO ryšio standartas</span></div>
+                  </div>
+                  <span class="badge"><span>Vieša santrauka</span></span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    ACP127 – Formalioji pranešimų sistema
+                    <div><span>PDF · Pranešimų formatai</span></div>
+                  </div>
+                  <span class="badge"><span>Tik kursų dalyviams</span></span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    ACP131 – Santrumpos
+                    <div><span>PDF · Pranešimų santrumpos</span></div>
+                  </div>
+                  <span class="badge"><span>Tik personalui</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">IT ir BMS medžiaga</h3>
+              <div class="materials-list">
+                <div class="materials-item">
+                  <div>
+                    Cisco laboratorijų rinkinys
+                    <div><span>Packet Tracer topologijos</span></div>
+                  </div>
+                  <span class="badge"><span>CCNA kursams</span></span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    Serverių konfigūracijos šablonai
+                    <div><span>AD / DNS / DHCP pavyzdžiai</span></div>
+                  </div>
+                  <span class="badge"><span>Serverių kursui</span></span>
+                </div>
+                <div class="materials-item">
+                  <div>
+                    SitaWare naudotojo atmintinė
+                    <div><span>Trumpas vadovas PDF</span></div>
+                  </div>
+                  <span class="badge"><span>BMS dalyviams</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testai ir vertinimas -->
+        <section id="testai">
+          <div class="section-header">
+            <div class="section-kicker">Vertinimas</div>
+            <h2 class="section-title">Testai, egzaminai ir sertifikatai</h2>
+            <p class="section-subtitle">
+              Kursų dalyvių žinios tikrinamos teoriniais ir praktiniais testais.
+              Išlaikiusiems išduodami skyriaus sertifikatai, pripažįstami
+              Lietuvos kariuomenėje.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Testų sistema</h3>
+              <div class="test-meta">
+                <p>
+                  Kiekvienam kursui priskirti vienas ar keli testai, apimantys
+                  teorines žinias ir praktinius įgūdžius.
+                </p>
+                <div class="test-badges">
+                  <span class="badge">Minimalus balas: 70%</span>
+                  <span class="badge">Automatinis vertinimas</span>
+                  <span class="badge">Praktikos įskaitos</span>
+                </div>
+                <p>
+                  Testai vykdomi elektroninėje aplinkoje arba auditorijoje,
+                  naudojant skyriaus kompiuterinę įrangą.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">
+                Sertifikatų išdavimas
+              </h3>
+              <div class="test-meta">
+                <p>
+                  Sėkmingai baigusiems kursus išduodamas sertifikatas, kuriame
+                  nurodomas kurso pavadinimas, trukmė, dalyvio vardas, pavardė
+                  ir pasiekimų lygis.
+                </p>
+                <p>
+                  Sertifikatai gali būti pateikiami popieriniu ir / arba
+                  elektroniniu PDF formatu, su QR kodu galiojumui patikrinti KAS
+                  tinkle.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personalas -->
+        <section id="personalas">
+          <div class="section-header">
+            <div class="section-kicker">Personalas</div>
+            <h2 class="section-title">Instruktoriai ir administracija</h2>
+            <p class="section-subtitle">
+              Skyriuje dirbantys instruktoriai yra praktinę tarnybos patirtį
+              turintys ryšių, IT ir BMS specialistai.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card staff-card">
+              <div class="staff-name">Mjr. Jonas Ryšininkas</div>
+              <div class="staff-role">Skyriaus vadas</div>
+              <div class="staff-tags">
+                <span class="badge">Ryšių planavimas</span>
+                <span class="badge">NATO procedūros</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Kpt. Tomas ITspecialistas</div>
+              <div class="staff-role">IT ir serverių kursų instruktorius</div>
+              <div class="staff-tags">
+                <span class="badge">AD / DNS</span>
+                <span class="badge">Virtualizacija</span>
+                <span class="badge">Kibernetinis saugumas</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Kpt. Rasa Tinklų</div>
+              <div class="staff-role">Cisco ir GFA tinklų instruktore</div>
+              <div class="staff-tags">
+                <span class="badge">Cisco CCNA/CCNP</span>
+                <span class="badge">DMVPN</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Kpt. Mantas BMS</div>
+              <div class="staff-role">BMS / SitaWare instruktorius</div>
+              <div class="staff-tags">
+                <span class="badge">SitaWare Frontline</span>
+                <span class="badge">SitaWare HQ</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Virš. Darius Laidininkas</div>
+              <div class="staff-role">Laidinio ryšio instruktorius</div>
+              <div class="staff-tags">
+                <span class="badge">Taktinis telefoninis ryšys</span>
+                <span class="badge">VoIP</span>
+              </div>
+            </div>
+            <div class="card staff-card">
+              <div class="staff-name">Virš. Eglė Kursantai</div>
+              <div class="staff-role">Kursantų administravimas</div>
+              <div class="staff-tags">
+                <span class="badge">Registracija</span>
+                <span class="badge">Apgyvendinimas</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DUK -->
+        <section id="duk">
+          <div class="section-header">
+            <div class="section-kicker">DUK</div>
+            <h2 class="section-title">Dažniausiai užduodami klausimai</h2>
+            <p class="section-subtitle">
+              Trumpi atsakymai į dažniausiai kylamus klausimus apie kursus,
+              apgyvendinimą ir reikalavimus.
+            </p>
+          </div>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Kas gali dalyvauti kursuose?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Kursai skirti Lietuvos kariuomenės profesinės karo tarnybos
+                  kariams, kariams savanoriams, Karo prievolės ir komplektavimo
+                  tarnybos paskirtiems asmenims bei, atskiru susitarimu,
+                  sąjungininkų kariams.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Ar suteikiamas apgyvendinimas ir maitinimas?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Taip. Kursų dalyviams, atvykstantiems iš kitų dalinių,
+                  skiriamas apgyvendinimas ir 3 kartų maitinimas pagal
+                  kariuomenės nustatytą tvarką.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Ar reikalingas nuosavas nešiojamasis kompiuteris?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Dalis kursų vykdoma naudojant skyriaus kompiuterius. Jei
+                  kursui rekomenduojama atsivežti nuosavą kompiuterį, tai
+                  nurodoma kurso informacijoje ir patvirtinimo laiške.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Kaip sužinosiu, ar patekau į kursą?</span>
+                <span class="accordion-icon">›</span>
+              </div>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  Po paraiškos pateikimo gausite patvirtinimą el. paštu arba
+                  tarnybiniu kanalu. Taip pat informaciją gauna jūsų dalinio
+                  personalo ar mokymo poskyris.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Naujienos -->
+        <section id="naujienos">
+          <div class="section-header">
+            <div class="section-kicker">Naujienos</div>
+            <h2 class="section-title">Aktualijos ir skelbimai</h2>
+            <p class="section-subtitle">
+              Trumpai apie artimiausias mokymų datas, naujus kursų modulius ir
+              kitus skyriaus pranešimus.
+            </p>
+          </div>
+          <div class="news-grid">
+            <article class="card news-card">
+              <div class="news-meta">2025-03-01 · BMS</div>
+              <div class="news-title">
+                Nauja SitaWare Frontline kurso versija
+              </div>
+              <p>
+                Atnaujintas kurso turinys, įtraukiant naujas situacijos valdymo
+                funkcijas ir sąveiką su sąjungininkų sistemomis.
+              </p>
+            </article>
+            <article class="card news-card">
+              <div class="news-meta">2025-02-20 · Cisco akademija</div>
+              <div class="news-title">
+                Pradedama nauja CCNA dieninio kurso laida
+              </div>
+              <p>
+                Kursas vyks 8 savaites, laboratoriniai darbai bus vykdomi
+                naudojant realią įrangą ir virtualias topologijas.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Kontaktai -->
+        <section id="kontaktai">
+          <div class="section-header">
+            <div class="section-kicker">Kontaktai</div>
+            <h2 class="section-title">Susisiekite su mokymo skyriumi</h2>
+            <p class="section-subtitle">
+              Dėl kursų organizavimo, registracijos ir kitų klausimų prašome
+              kreiptis nurodytais kontaktais arba užpildyti užklausos formą.
+            </p>
+          </div>
+          <div class="contacts-grid">
+            <div class="card contact-list">
+              <p><strong>Ryšių ir IT mokymo skyrius</strong></p>
+              <p>Adresas: [Lietuvos kariuomenės mokyklos adresas]</p>
+              <p>Telefonas (administracija): +370 000 00000</p>
+              <p>El. paštas: rit.mokymai@mil.lt</p>
+              <p>Darbo laikas: I–V 08:00–17:00</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-top: 0; font-size: 15px">Užklausos forma</h3>
+              <form
+                class="contact-form"
+                onsubmit="event.preventDefault(); alert('Užklausa būtų išsiųsta į serverį.');"
+              >
+                <label>
+                  Vardas, pavardė
+                  <input
+                    type="text"
+                    placeholder="Įrašykite vardą ir pavardę"
+                    required
+                  />
+                </label>
+                <label>
+                  El. paštas
+                  <input
+                    type="email"
+                    placeholder="vardas.pavarde@mil.lt"
+                    required
+                  />
+                </label>
+                <label>
+                  Žinutė
+                  <textarea
+                    rows="3"
+                    placeholder="Trumpai aprašykite klausimą..."
+                    required
+                  ></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">
+                  Siųsti užklausą
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Modal – Registracija -->
+      <div class="modal-backdrop" id="registrationModal">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <div class="modal-title">Paraiška į kursą</div>
+            <button class="modal-close" aria-label="Uždaryti" data-close-modal>
+              ×
+            </button>
+          </div>
+          <div class="modal-body">
+            Užpildykite šią formą. Galutinis registracijos patvirtinimas
+            vykdomas per tarnybinius kanalus.
+          </div>
+          <form
+            class="modal-form"
+            onsubmit="event.preventDefault(); alert('Paraiška būtų išsiųsta į serverį.');"
+          >
+            <label>
+              Pasirinktas kursas
+              <select id="modalCourseSelect">
+                <option value="">Pasirinkite kursą...</option>
+                <option>FALKON radijo stočių kursas</option>
+                <option>Radijo ryšio procedūrų kursas</option>
+                <option>Laidinių technologijų kursas</option>
+                <option>Kompiuterių administratorių kursas</option>
+                <option>Serverių administratorių kursas</option>
+                <option>Ginkluotų pajėgų tinklo kursas</option>
+                <option>Cisco CCNA dieninis kursas</option>
+                <option>Cisco CCNA nuotolinis kursas</option>
+                <option>BMS SitaWare Frontline kursas</option>
+                <option>SitaWare HQ vartotojo kursas</option>
+              </select>
+            </label>
+            <label>
+              Vardas, pavardė
+              <input type="text" required />
+            </label>
+            <label>
+              Karinis laipsnis / pareigos
+              <input type="text" />
+            </label>
+            <label>
+              Padalinys
+              <input type="text" />
+            </label>
+            <label>
+              Tarnybinis el. paštas
+              <input type="email" required />
+            </label>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost" data-close-modal>
+                Atsisakyti
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Pateikti paraišką
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-inner">
+          <span
+            >© Lietuvos kariuomenės mokykla – Ryšių ir IT mokymo skyrius</span
+          >
+          <span>Vidinis naudojimasis · Testinė demonstracinė versija</span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Sklandus scroll’as
+      document.querySelectorAll("[data-scroll]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.querySelector(btn.getAttribute("data-scroll"));
+          if (!target) return;
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: "smooth",
+          });
+        });
+      });
+
+      document.querySelectorAll('nav a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: "smooth",
+          });
+          // uždaryti mobilų meniu
+          mainNav.classList.remove("open");
+        });
+      });
+
+      // Meniu mobiliajame
+      var navToggle = document.getElementById("navToggle");
+      var mainNav = document.getElementById("mainNav");
+      navToggle.addEventListener("click", function () {
+        mainNav.classList.toggle("open");
+      });
+
+      // Kursų filtravimas
+      var filterChips = document.querySelectorAll("[data-filter]");
+      var courseCards = document.querySelectorAll(".course-card");
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var filter = chip.getAttribute("data-filter");
+          filterChips.forEach(function (c) {
+            c.classList.remove("active");
+          });
+          chip.classList.add("active");
+
+          courseCards.forEach(function (card) {
+            var category = card.getAttribute("data-category");
+            if (filter === "all" || category === filter) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // Modalas – registracija
+      var modalBackdrop = document.getElementById("registrationModal");
+      var modalCourseSelect = document.getElementById("modalCourseSelect");
+
+      function openModal(courseName) {
+        if (courseName) {
+          // jei paspausta iš konkretaus kurso – parenkam tą kursą
+          for (var i = 0; i < modalCourseSelect.options.length; i++) {
+            if (modalCourseSelect.options[i].text === courseName) {
+              modalCourseSelect.selectedIndex = i;
+              break;
+            }
+          }
+        } else {
+          modalCourseSelect.selectedIndex = 0;
+        }
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-open-modal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var courseName = btn.getAttribute("data-course");
+          openModal(courseName);
+        });
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+        btn.addEventListener("click", closeModal);
+      });
+
+      modalBackdrop.addEventListener("click", function (e) {
+        if (e.target === modalBackdrop) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      // DUK akordeonas
+      var accordionItems = document.querySelectorAll(".accordion-item");
+      accordionItems.forEach(function (item) {
+        var header = item.querySelector(".accordion-header");
+        header.addEventListener("click", function () {
+          var isOpen = item.classList.contains("open");
+          // galima padaryti, kad tik vienas atidarytas:
+          accordionItems.forEach(function (i) {
+            i.classList.remove("open");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
